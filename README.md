@@ -269,8 +269,8 @@ Expected results:
 | σx | 103.297 MPa |
 | σy | 10.989 MPa |
 | τxy | 15.385 MPa |
-| σ1 | 105.902 MPa |
-| σ2 | 8.384 MPa |
+| σ1 | 105.793 MPa |
+| σ2 | 8.492 MPa |
 
 5.4 Delta Rosette
 
@@ -294,8 +294,8 @@ Expected results:
 | σx | 94.505 MPa |
 | σy | 48.352 MPa |
 | τxy | 13.323 MPa |
-| σ1 | 99.499 MPa |
-| σ2 | 43.358 MPa |
+| σ1 | 98.076 MPa |
+| σ2 | 44.782 MPa |
 
 6. How to Run the Application
 
