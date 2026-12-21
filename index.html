@@ -463,6 +463,7 @@ function drawMohr(sx, sy, txy, theta, p, q) {
 
 /* ROTATED STRESS ELEMENT */
 
+
 function drawElement(theta, q) {
   const canvas = $("element");
   const ctx = canvas.getContext("2d");
@@ -478,7 +479,7 @@ function drawElement(theta, q) {
 
   function arrow(x1, y1, x2, y2, color) {
     const head = 9;
-    const a = Math.atan2(y2 - y1, x2 - x1);
+    const angle = Math.atan2(y2 - y1, x2 - x1);
 
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
@@ -492,12 +493,12 @@ function drawElement(theta, q) {
     ctx.beginPath();
     ctx.moveTo(x2, y2);
     ctx.lineTo(
-      x2 - head * Math.cos(a - Math.PI / 6),
-      y2 - head * Math.sin(a - Math.PI / 6)
+      x2 - head * Math.cos(angle - Math.PI / 6),
+      y2 - head * Math.sin(angle - Math.PI / 6)
     );
     ctx.lineTo(
-      x2 - head * Math.cos(a + Math.PI / 6),
-      y2 - head * Math.sin(a + Math.PI / 6)
+      x2 - head * Math.cos(angle + Math.PI / 6),
+      y2 - head * Math.sin(angle + Math.PI / 6)
     );
     ctx.closePath();
     ctx.fill();
@@ -507,26 +508,38 @@ function drawElement(theta, q) {
   ctx.translate(cx, cy);
   ctx.rotate(-theta * Math.PI / 180);
 
-  // Element
+  // Draw the rotated stress element
   ctx.strokeStyle = "#93c5fd";
   ctx.lineWidth = 3;
   ctx.strokeRect(-half, -half, 2 * half, 2 * half);
 
-  // Normal stress on x' faces
-  const nx = q.sxp >= 0 ? 1 : -1;
-  arrow(half * nx, 0, (half + 42) * nx, 0, "#38bdf8");
-  arrow(-half * nx, 0, -(half + 42) * nx, 0, "#38bdf8");
+  // Normal stress: positive = tension, negative = compression
+  const sxSign = q.sxp >= 0 ? 1 : -1;
+  const sySign = q.syp >= 0 ? 1 : -1;
 
-  // Normal stress on y' faces
-  const ny = q.syp >= 0 ? 1 : -1;
-  arrow(0, -half * ny, 0, -(half + 42) * ny, "#38bdf8");
-  arrow(0, half * ny, 0, (half + 42) * ny, "#38bdf8");
+  // Right (+x') and left (-x') faces
+  arrow(half, 0, half + 42 * sxSign, 0, "#38bdf8");
+  arrow(-half, 0, -half - 42 * sxSign, 0, "#38bdf8");
 
-  // Shear stress directions on four faces
+  // Top (+y') and bottom (-y') faces
+  // Canvas y-axis points downwards
+  arrow(0, -half, 0, -half - 42 * sySign, "#38bdf8");
+  arrow(0, half, 0, half + 42 * sySign, "#38bdf8");
+
+  // Shear stress directions
+  // Positive shear: +y on +x face and +x on +y face
   const sh = q.txyp >= 0 ? 1 : -1;
-  arrow(half, -25 * sh, half, 25 * sh, "#34d399");
-  arrow(-half, 25 * sh, -half, -25 * sh, "#34d399");
+
+  // Right (+x') face: positive shear points upward
+  arrow(half, 25 * sh, half, -25 * sh, "#34d399");
+
+  // Left (-x') face: positive shear points downward
+  arrow(-half, -25 * sh, -half, 25 * sh, "#34d399");
+
+  // Top (+y') face: positive shear points right
   arrow(-25 * sh, -half, 25 * sh, -half, "#34d399");
+
+  // Bottom (-y') face: positive shear points left
   arrow(25 * sh, half, -25 * sh, half, "#34d399");
 
   ctx.restore();
@@ -538,6 +551,7 @@ function drawElement(theta, q) {
   ctx.fillText(`σy′ = ${fmt(q.syp)} MPa`, 12, H - 26);
   ctx.fillText(`τx′y′ = ${fmt(q.txyp)} MPa`, 12, H - 9);
 }
+
 
 /* STRAIN ROSETTE */
 
@@ -651,8 +665,8 @@ function validate() {
 
   tests.push(
     ["Rectangular: γxy", r.gamma, 200],
-    ["Rectangular: σ1", r.s1, 105.902],
-    ["Rectangular: σ2", r.s2, 8.384]
+    ["Rectangular: σ1", r.s1, 105.793],
+    ["Rectangular: σ2", r.s2, 8.492]
   );
 
   r = rosetteCalc("delta", 400, 250, 100, 200, 0.3);
@@ -660,8 +674,8 @@ function validate() {
   tests.push(
     ["Delta: εy", r.ey, 100],
     ["Delta: γxy", r.gamma, 173.205],
-    ["Delta: σ1", r.s1, 99.499],
-    ["Delta: σ2", r.s2, 43.358]
+    ["Delta: σ1", r.s1, 98.076],
+    ["Delta: σ2", r.s2, 44.782]
   );
 
   let passed = 0;
