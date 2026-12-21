@@ -1,41 +1,325 @@
-# EMT 5203 — 2D Stress & Strain Rosette Analyzer
 
-An interactive web application developed for **EMT 5203: Experimental Stress Analysis** (BSc Mechatronic Engineering, Dedan Kimathi University of Technology) to perform 2D stress transformations, Mohr's circle visualization, and strain rosette analysis under plane stress.
+# EMT 5203 — 2D Stress and Strain Rosette Analyzer
 
-## Features
-- **2D Stress Analysis:** Computes average normal stress ($C$), maximum in-plane shear stress ($R$), principal stresses ($\sigma_1, \sigma_2$), both principal directions ($\theta_{p1}, \theta_{p2}$), both maximum shear directions ($\theta_{s1}, \theta_{s2}$), and transformed stresses ($\sigma_{x'}, \sigma_{y'}, \tau_{x'y'}$).
-- **Interactive Graphics:**
-  - **Mohr's Circle** plotted with its true centre $C$ and radius $R$, showing $\sigma_1$, $\sigma_2$, original stress state $A$, transformed state $A'$, and angle $2\theta$.
-  - **Rotated Stress Element** with dynamically labelled normal and shear arrows.
-- **Strain Rosette Analysis:** Supports both **Rectangular ($0^\circ, 45^\circ, 90^\circ$)** and **Delta ($0^\circ, 60^\circ, 120^\circ$)** rosettes, computing strain components, principal strains/directions, plane-stress components, and **principal stresses ($\sigma_1, \sigma_2$)**.
-- **Built-in Validation:** Compares live computed results against independent hand calculations for two 2D stress cases and both rosette types.
+1. Introduction
 
-## Sign Conventions & Assumptions
-- Normal stress ($\sigma$) and normal strain ($\varepsilon$) are positive in tension.
-- Shear stress ($\tau_{xy}$) is positive upward on the $+x$ face.
-- Counterclockwise (CCW) rotation ($\theta$) of the element corresponds to CCW rotation ($2\theta$) on Mohr's circle by plotting $(\sigma, -\tau)$.
-- Assumes a homogeneous, **isotropic, linear-elastic** material under **plane stress** ($\sigma_z = \tau_{xz} = \tau_{yz} = 0$).
+The 2D Stress and Strain Rosette Analyzer is an interactive web-based application developed for EMT 5203: Experimental Stress Analysis.
 
-## Governing Equations
+The application performs two-dimensional stress transformation, Mohr's circle visualization, rotated stress element analysis, and strain rosette reduction.
 
-### 1. 2D Stress Transformation
-$$C = \sigma_{\text{avg}} = \frac{\sigma_x + \sigma_y}{2}, \quad R = \tau_{\max} = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$$
-$$\sigma_{1,2} = C \pm R, \quad \theta_{p1} = \frac{1}{2}\operatorname{atan2}(2\tau_{xy}, \sigma_x - \sigma_y), \quad \theta_{p2} = \theta_{p1} + 90^\circ$$
-$$\theta_{s1,s2} = \theta_{p1} \pm 45^\circ$$
+It supports rectangular and delta strain rosettes and calculates the corresponding stress components using isotropic linear-elastic plane-stress relationships.
 
-### 2. Strain Rosette Equations
-- **Rectangular ($0^\circ, 45^\circ, 90^\circ$):** $\varepsilon_x = \varepsilon_a$, $\varepsilon_y = \varepsilon_c$, $\gamma_{xy} = 2\varepsilon_b - \varepsilon_a - \varepsilon_c$
-- **Delta ($0^\circ, 60^\circ, 120^\circ$):** $\varepsilon_x = \varepsilon_a$, $\varepsilon_y = \frac{2(\varepsilon_b + \varepsilon_c) - \varepsilon_a}{3}$, $\gamma_{xy} = \frac{2}{\sqrt{3}}(\varepsilon_b - \varepsilon_c)$
+ 2. Main Features
 
-### 3. Plane-Stress Constitutive Relations
-$$\sigma_x = \frac{E}{1-\nu^2}(\varepsilon_x + \nu\varepsilon_y), \quad \sigma_y = \frac{E}{1-\nu^2}(\varepsilon_y + \nu\varepsilon_x), \quad \tau_{xy} = \frac{E}{2(1+\nu)}\gamma_{xy}$$
-$$\sigma_{1,2} = \frac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$$
+  2.1 Two-Dimensional Stress Analysis
 
-## Validation Summary
+The application calculates:
 
-| Test | Inputs | Expected (Hand Calc) | Computed (App) | Status |
-| :--- | :--- | :--- | :--- | :---: |
-| **Stress Case A** | $\sigma_x=80, \sigma_y=-40, \tau_{xy}=25$ MPa, $\theta=30^\circ$ | $\sigma_1=85.00, \sigma_2=-45.00, \tau_{\max}=65.00$ MPa | Matches | **PASS** |
-| **Stress Case B** | $\sigma_x=100, \sigma_y=20, \tau_{xy}=-30$ MPa, $\theta=45^\circ$ | $\sigma_1=110.00, \sigma_2=10.00, \sigma_{x'}=30.00$ MPa | Matches | **PASS** |
-| **Rectangular Rosette** | $\varepsilon=(400,200,-100)\,\mu\varepsilon, E=200$ GPa, $\nu=0.3$ | $\gamma_{xy}=100.0\,\mu\varepsilon, \sigma_1=81.69, \sigma_2=-2.57$ MPa | Matches | **PASS** |
-| **Delta Rosette** | $\varepsilon=(300,-100,200)\,\mu\varepsilon, E=70$ GPa, $\nu=0.33$ | $\varepsilon_x=300, \varepsilon_y=-33.3, \gamma_{xy}=-346.4\,\mu\varepsilon$ | Matches | **PASS** |
+- Average normal stress.
+- Mohr's circle radius.
+- Maximum in-plane shear stress.
+- Major and minor principal stresses.
+- Both principal directions.
+- Both maximum shear directions.
+- Transformed normal stresses.
+- Transformed shear stress.
+
+ 2.2 Mohr's Circle
+
+The application generates Mohr's circle using the calculated stress centre and radius.
+
+The diagram displays:
+
+- Centre C.
+- Radius R.
+- Principal stress points σ1 and σ2.
+- Original stress state A.
+- Transformed stress state A′.
+- The relationship between physical rotation θ and circle rotation 2θ.
+
+ 2.3 Rotated Stress Element
+
+The application illustrates the rotated stress element and displays the transformed normal and shear stress components.
+
+The element uses the adopted sign convention for normal and shear stresses.
+
+ 2.4 Strain Rosette Analysis
+
+Two strain rosette configurations are supported:
+
+1. Rectangular rosette: 0°, 45°, 90°.
+2. Delta rosette: 0°, 60°, 120°.
+
+The application calculates:
+
+- Normal strain components εx and εy.
+- Engineering shear strain γxy.
+- Principal strains ε1 and ε2.
+- Principal strain direction.
+- Normal stress components σx and σy.
+- Shear stress τxy.
+- Principal stresses σ1 and σ2.
+- Principal stress direction.
+
+ 2.5 Numerical Validation
+
+The application includes an automated validation suite with:
+
+- Two independent 2D stress cases.
+- One rectangular rosette case.
+- One delta rosette case.
+
+Calculated values are compared with reference values obtained from independent hand calculations.
+
+ 3. Governing Equations
+
+### 3.1 Two-Dimensional Stress Transformation
+
+Average normal stress:
+
+C = (σx + σy) / 2
+
+Half-difference of normal stresses:
+
+A = (σx - σy) / 2
+
+Mohr's circle radius:
+
+R = √[A² + τxy²]
+
+Principal stresses:
+
+σ1 = C + R
+
+σ2 = C - R
+
+Principal direction:
+
+θp1 = 0.5 atan2(2τxy, σx - σy)
+
+Second principal direction:
+
+θp2 = θp1 + 90°
+
+Maximum in-plane shear stress:
+
+τmax = R
+
+Maximum shear directions:
+
+θs1 = θp1 + 45°
+
+θs2 = θp1 + 135°
+
+  3.2 Stress Transformation Equations
+
+For a plane rotated through angle θ:
+
+σx′ = C + A cos(2θ) + τxy sin(2θ)
+
+σy′ = C - A cos(2θ) - τxy sin(2θ)
+
+τx′y′ = -A sin(2θ) + τxy cos(2θ)
+
+ 3.3 Rectangular Strain Rosette
+
+For gauges at 0°, 45° and 90°:
+
+εx = εa
+
+εy = εc
+
+γxy = 2εb - εa - εc
+
+ 3.4 Delta Strain Rosette
+
+For gauges at 0°, 60° and 120°:
+
+εx = εa
+
+εy = [2(εb + εc) - εa] / 3
+
+γxy = (2 / √3)(εb - εc)
+
+3.5 Principal Strains
+
+Average normal strain:
+
+εavg = (εx + εy) / 2
+
+Principal strains:
+
+ε1,2 = εavg ± √[((εx - εy)/2)² + (γxy/2)²]
+
+Principal strain direction:
+
+θε = 0.5 atan2(γxy, εx - εy)
+
+3.6 Plane-Stress Constitutive Relations
+
+For a homogeneous, isotropic, linear-elastic material:
+
+G = E / [2(1 + ν)]
+
+Normal stress in the x-direction:
+
+σx = E(εx + νεy) / (1 - ν²)
+
+Normal stress in the y-direction:
+
+σy = E(εy + νεx) / (1 - ν²)
+
+Shear stress:
+
+τxy = Gγxy
+
+Principal stresses derived from the rosette stress components:
+
+σ1,2 = (σx + σy)/2 ± √[((σx - σy)/2)² + τxy²]
+
+4. Sign Conventions and Assumptions
+
+The application adopts the following conventions:
+
+- Tensile normal stress is positive.
+- Compressive normal stress is negative.
+- Tensile strain is positive.
+- Positive τxy acts in the positive y-direction on the positive x-face.
+- Angles are measured counter-clockwise from the positive x-axis.
+- Engineering shear strain is γxy = 2εxy.
+- Mohr's circle uses the (σ, -τ) plotting convention.
+- The material is assumed to be homogeneous, isotropic and linearly elastic.
+- Plane stress is assumed, such that σz = τxz = τyz = 0.
+
+  Input Units
+
+| Parameter | Unit |
+|---|---|
+| Normal stress | MPa |
+| Shear stress | MPa |
+| Strain gauge readings | µε |
+| Young's modulus | GPa |
+| Poisson's ratio | Dimensionless |
+| Rotation angle | Degrees |
+
+The application converts GPa to MPa and microstrain to dimensionless strain during calculations.
+
+5. Validation Cases
+
+The following cases are included in the automated validation suite.
+
+5.1 Stress Case A
+
+Inputs:
+
+- σx = 80 MPa
+- σy = 20 MPa
+- τxy = 30 MPa
+- θ = 30°
+
+Expected results:
+
+| Parameter | Expected value |
+|---|---:|
+| σ1 | 92.426 MPa |
+| σ2 | 7.574 MPa |
+| θp1 | 22.500° |
+| τmax | 42.426 MPa |
+| σx′ | 90.981 MPa |
+| τx′y′ | -10.981 MPa |
+
+5.2 Stress Case B
+
+Inputs:
+
+- σx = 60 MPa
+- σy = -20 MPa
+- τxy = 0 MPa
+- θ = 30°
+
+Expected results:
+
+| Parameter | Expected value |
+|---|---:|
+| σ1 | 60.000 MPa |
+| σ2 | -20.000 MPa |
+| τmax | 40.000 MPa |
+| σx′ | 40.000 MPa |
+| τx′y′ | -34.641 MPa |
+
+5.3 Rectangular Rosette
+
+Inputs:
+
+- εa = 500 µε
+- εb = 300 µε
+- εc = -100 µε
+- E = 200 GPa
+- ν = 0.3
+
+Expected results:
+
+| Parameter | Expected value |
+|---|---:|
+| εx | 500 µε |
+| εy | -100 µε |
+| γxy | 200 µε |
+| ε1 | 516.228 µε |
+| ε2 | -116.228 µε |
+| σx | 103.297 MPa |
+| σy | 10.989 MPa |
+| τxy | 15.385 MPa |
+| σ1 | 105.902 MPa |
+| σ2 | 8.384 MPa |
+
+5.4 Delta Rosette
+
+Inputs:
+
+- εa = 400 µε
+- εb = 250 µε
+- εc = 100 µε
+- E = 200 GPa
+- ν = 0.3
+
+Expected results:
+
+| Parameter | Expected value |
+|---|---:|
+| εx | 400 µε |
+| εy | 100 µε |
+| γxy | 173.205 µε |
+| ε1 | 423.205 µε |
+| ε2 | 76.795 µε |
+| σx | 94.505 MPa |
+| σy | 48.352 MPa |
+| τxy | 13.323 MPa |
+| σ1 | 99.499 MPa |
+| σ2 | 43.358 MPa |
+
+6. How to Run the Application
+
+1. Download or clone the repository.
+2. Open the repository folder.
+3. Open `index.html` in a modern web browser.
+4. Enter the required stress or strain readings.
+5. Select the appropriate rosette configuration.
+6. Click the calculation button to display results.
+7. Open the validation section and run the numerical tests.
+
+The application runs in a browser and does not require a backend server.
+7. Limitations
+
+- The rosette stress calculation assumes isotropic linear-elastic material behaviour.
+- The rosette constitutive model assumes plane stress.
+- The application does not calculate out-of-plane stress components.
+- Principal directions are indeterminate when the corresponding Mohr-circle radius is zero.
+- The numerical validation suite checks selected reference cases; it does not replace experimental verification.
+
+8. Conclusion
+
+The application provides an interactive method of analysing two-dimensional stress states and experimental strain rosette readings.
+
+It combines mathematical stress transformation, Mohr's circle, rotated stress element visualization, and strain-to-stress conversion in one browser-based tool.
+
+The built-in validation cases provide a means of checking the numerical implementation against independent reference calculations.
