@@ -1,5 +1,7 @@
 
 # EMT 5203 — 2D Stress and Strain Rosette Analyzer
+DENNIS KIBET 
+E022-01-1484/2021
 
 1. Introduction
 
