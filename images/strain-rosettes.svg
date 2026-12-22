@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img" aria-labelledby="title desc">
+  <title id="title">Rectangular and delta strain rosette orientations</title>
+  <desc id="desc">The rectangular rosette has gauges oriented at 0, 45, and 90 degrees. The delta rosette has gauges oriented at 0, 60, and 120 degrees. Each diagram is viewed from the measurement point.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1e293b }
+      .sub { font-size: 14px; fill: #475569 }
+      .angle { font-size: 14px; font-weight: 650; fill: #0369a1 }
+    </style>
+  </defs>
+  <rect width="760" height="400" rx="14" fill="#f8fafc"/>
+  <text x="32" y="38" font-size="21" font-weight="700">Strain rosette gauge orientations</text>
+  <rect x="25" y="58" width="345" height="310" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="390" y="58" width="345" height="310" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <text x="48" y="91" font-size="18" font-weight="700">Rectangular</text>
+  <text x="48" y="114" class="sub">Gauge axes: 0°, 45°, 90°</text>
+  <text x="413" y="91" font-size="18" font-weight="700">Delta</text>
+  <text x="413" y="114" class="sub">Gauge axes: 0°, 60°, 120°</text>
+  <g transform="translate(197 245)">
+    <circle r="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <line x1="12" y1="0" x2="115" y2="0" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/>
+    <line x1="9" y1="-9" x2="82" y2="-82" stroke="#059669" stroke-width="12" stroke-linecap="round"/>
+    <line x1="0" y1="-12" x2="0" y2="-115" stroke="#d97706" stroke-width="12" stroke-linecap="round"/>
+    <text x="120" y="5" class="angle">ε0 · 0°</text>
+    <text x="74" y="-88" class="angle">ε45 · 45°</text>
+    <text x="8" y="-117" class="angle">ε90 · 90°</text>
+  </g>
+  <g transform="translate(562 245)">
+    <circle r="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <line x1="12" y1="0" x2="115" y2="0" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/>
+    <line x1="6" y1="-10" x2="63" y2="-109" stroke="#059669" stroke-width="12" stroke-linecap="round"/>
+    <line x1="-6" y1="-10" x2="-63" y2="-109" stroke="#d97706" stroke-width="12" stroke-linecap="round"/>
+    <text x="120" y="5" class="angle">ε0 · 0°</text>
+    <text x="62" y="-115" class="angle">ε60 · 60°</text>
+    <text x="-135" y="-115" class="angle">ε120 · 120°</text>
+  </g>
+  <text x="380" y="388" text-anchor="middle" class="sub">Gauge orientations are measured counter-clockwise from the +x reference axis.</text>
+</svg>

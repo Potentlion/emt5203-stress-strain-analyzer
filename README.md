@@ -191,7 +191,7 @@ The application adopts the following conventions:
 - The material is assumed to be homogeneous, isotropic and linearly elastic.
 - Plane stress is assumed, such that σz = τxz = τyz = 0.
 
-  Input Units
+## Input Units
 
 | Parameter | Unit |
 |---|---|
@@ -200,6 +200,38 @@ The application adopts the following conventions:
 | Strain gauge readings | µε |
 | Young's modulus | GPa |
 | Poisson's ratio | Dimensionless |
+
+## Illustrations
+
+The diagrams use the default example inputs shown in the analyzer. The rosette
+sketches show gauge orientations; enter measured gauge strains in the calculator
+to obtain results.
+
+### Mohr's circle
+
+The diagram follows this repository's `(σ, −τ)` plotting convention. With
+`σx=80 MPa`, `σy=20 MPa`, `τxy=30 MPa`, the circle center is `σavg=50 MPa`
+and its radius is `R=42.426 MPa`. Rotating the plane normal `30°`
+counter-clockwise gives `σx′=90.981 MPa` and physical shear
+`τx′y′=−10.981 MPa` (plotted coordinate `−τ=+10.981 MPa`).
+
+![Mohr's circle for the default stress example](images/mohrs-circle.svg)
+
+### Rotated stress element
+
+The element shows the same `30°` plane orientation and transformed stresses.
+Normal arrows point outward for tensile stress; the negative shear value
+indicates its direction relative to the stated sign convention.
+
+![Stress element rotated 30 degrees with transformed stresses](images/stress-element.svg)
+
+### Strain rosette layouts
+
+Rectangular gauges are oriented at `0°`, `45°`, and `90°`; delta gauges are
+oriented at `0°`, `60°`, and `120°`.
+
+![Rectangular and delta strain rosette gauge layouts](images/strain-rosettes.svg)
+
 | Rotation angle | Degrees |
 
 The application converts GPa to MPa and microstrain to dimensionless strain during calculations.

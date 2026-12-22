@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Stress element at a 30 degree orientation</title>
+  <desc id="desc">A rotated stress element for the default example, with tensile normal stresses sigma n 90.981 MPa and sigma t 9.019 MPa, and shear tau nt minus 10.981 MPa.</desc>
+  <defs>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0284c7"/></marker>
+    <marker id="amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d97706"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1e293b }
+      .small { font-size: 14px; fill: #475569 }
+      .label { font-size: 16px; font-weight: 650 }
+    </style>
+  </defs>
+  <rect width="760" height="430" rx="14" fill="#f8fafc"/>
+  <text x="32" y="38" font-size="21" font-weight="700">Rotated stress element · θ = 30°</text>
+  <text x="32" y="64" class="small">Default input: σx = 80, σy = 20, τxy = 30 MPa</text>
+  <g transform="translate(370 225) rotate(-30)">
+    <rect x="-90" y="-90" width="180" height="180" fill="#fff" stroke="#334155" stroke-width="3"/>
+    <line x1="0" y1="0" x2="135" y2="0" stroke="#64748b" stroke-width="2" marker-end="url(#green)"/>
+    <line x1="0" y1="0" x2="0" y2="-135" stroke="#64748b" stroke-width="2" marker-end="url(#blue)"/>
+    <text x="140" y="-8" font-size="17" font-weight="700">+n</text>
+    <text x="7" y="-138" font-size="17" font-weight="700">+t</text>
+    <line x1="91" y1="0" x2="153" y2="0" stroke="#059669" stroke-width="3" marker-end="url(#green)"/>
+    <line x1="-91" y1="0" x2="-153" y2="0" stroke="#059669" stroke-width="3" marker-end="url(#green)"/>
+    <line x1="0" y1="-91" x2="0" y2="-112" stroke="#0284c7" stroke-width="3" marker-end="url(#blue)"/>
+    <line x1="0" y1="91" x2="0" y2="112" stroke="#0284c7" stroke-width="3" marker-end="url(#blue)"/>
+    <line x1="91" y1="-28" x2="91" y2="28" stroke="#d97706" stroke-width="3" marker-end="url(#amber)"/>
+    <line x1="-91" y1="28" x2="-91" y2="-28" stroke="#d97706" stroke-width="3" marker-end="url(#amber)"/>
+    <line x1="28" y1="-91" x2="-28" y2="-91" stroke="#d97706" stroke-width="3" marker-end="url(#amber)"/>
+    <line x1="-28" y1="91" x2="28" y2="91" stroke="#d97706" stroke-width="3" marker-end="url(#amber)"/>
+  </g>
+  <path d="M370 225h82" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+  <path d="M452 225 A82 82 0 0 0 441 184" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="458" y="203" class="small" fill="#b45309">30°</text>
+  <g transform="translate(535 125)">
+    <rect width="195" height="174" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="30" class="label">Face stresses</text>
+    <circle cx="18" cy="60" r="5" fill="#059669"/><text x="32" y="65" class="small">σn = +90.981 MPa</text>
+    <circle cx="18" cy="91" r="5" fill="#0284c7"/><text x="32" y="96" class="small">σt = +9.019 MPa</text>
+    <circle cx="18" cy="122" r="5" fill="#d97706"/><text x="32" y="127" class="small">τnt = −10.981 MPa</text>
+    <text x="16" y="155" font-size="12" fill="#64748b">Outward normal arrows = tension</text>
+  </g>
+  <text x="32" y="390" class="small">Positive τxy acts in +y on the +x face. The shear arrows show the negative τnt direction on the rotated faces.</text>
+</svg>
