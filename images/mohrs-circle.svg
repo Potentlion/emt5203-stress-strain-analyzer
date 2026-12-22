@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" role="img" aria-labelledby="title desc">
   <title id="title">Mohr's circle for the default stress example</title>
-  <desc id="desc">Stress circle centered at 50 MPa with radius 42.426 MPa. The original stress points are (80, 30) and (20, minus 30) MPa. At a 30 degree plane rotation, the transformed point is approximately (90.981, minus 10.981) MPa.</desc>
+  <desc id="desc">Stress circle centered at 50 MPa with radius 42.426 MPa, plotted with vertical coordinate minus tau. The original points are (80, minus 30) and (20, 30) MPa. At a 30 degree plane rotation, the transformed plotted point is approximately (90.981, 10.981) MPa.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
       <path d="M0,0 L0,6 L7,3 z" fill="#334155"/>
@@ -31,23 +31,23 @@
     <text x="70" y="300">−20</text><text x="70" y="364">−40</text>
   </g>
   <text x="680" y="424" class="label" text-anchor="end">Normal stress σ (MPa)</text>
-  <text x="91" y="84" class="label">Shear τ (MPa), positive upward</text>
+  <text x="91" y="84" class="label">Shear coordinate −τ (MPa), positive upward</text>
   <circle cx="380" cy="232" r="135.76" fill="#38bdf8" fill-opacity=".08" stroke="#0284c7" stroke-width="3"/>
   <circle cx="380" cy="232" r="4" fill="#0284c7"/>
-  <path d="M380 232L511.14 267.14" stroke="#f59e0b" stroke-width="3"/>
-  <circle cx="476" cy="136" r="6" fill="#64748b"/>
-  <circle cx="284" cy="328" r="6" fill="#64748b"/>
-  <circle cx="511.14" cy="267.14" r="7" fill="#e11d48"/>
-  <circle cx="248.86" cy="196.86" r="6" fill="#e11d48" fill-opacity=".8"/>
+  <path d="M380 232L511.14 196.86" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="476" cy="328" r="6" fill="#64748b"/>
+  <circle cx="284" cy="136" r="6" fill="#64748b"/>
+  <circle cx="511.14" cy="196.86" r="7" fill="#e11d48"/>
+  <circle cx="248.86" cy="267.14" r="6" fill="#e11d48" fill-opacity=".8"/>
   <circle cx="515.76" cy="232" r="6" fill="#059669"/>
   <circle cx="244.24" cy="232" r="6" fill="#059669"/>
   <text x="387" y="252" class="label" fill="#0369a1">C (50, 0)</text>
-  <text x="483" y="127" class="label">A (80, 30)</text>
-  <text x="220" y="348" class="label">B (20, −30)</text>
+  <text x="483" y="350" class="label">A (80, −30)</text>
+  <text x="220" y="125" class="label">B (20, 30)</text>
   <text x="420" y="174" class="small" fill="#b45309">2θ = 60° clockwise</text>
-  <text x="515" y="288" class="label" fill="#be123c">P (90.981, −10.981)</text>
-  <text x="103" y="188" class="small" fill="#be123c">Q (9.019, 10.981)</text>
+  <text x="515" y="190" class="label" fill="#be123c">A′ (90.981, 10.981)</text>
+  <text x="103" y="286" class="small" fill="#be123c">B′ (9.019, −10.981)</text>
   <text x="520" y="220" class="small" fill="#047857">σ₁ = 92.426</text>
   <text x="174" y="220" class="small" fill="#047857">σ₂ = 7.574</text>
-  <text x="380" y="447" text-anchor="middle" class="small">Original state: σx = 80, σy = 20, τxy = 30 · Plane normal rotated counter-clockwise by θ = 30°</text>
+  <text x="380" y="447" text-anchor="middle" class="small">Original state: σx = 80, σy = 20, τxy = 30 · Plane normal rotates counter-clockwise by θ = 30°</text>
 </svg>
